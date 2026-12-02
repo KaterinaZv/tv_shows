@@ -50,6 +50,46 @@ const moduleSyntax = (allowedName) => [
   },
 ];
 
+// Rule 16: a lib module is used only through its public API (lib/<module>/index.ts)
+const LIB_PUBLIC_API = {
+  regex: '(^|/)lib/[^/]+/.+',
+  message:
+    'Модуль lib импортируется только через публичный API: @/lib/<module> (index.ts), без глубоких импортов (ARCHITECTURE.md, правило 16).',
+};
+
+// Rule 16: core of a lib module is framework-agnostic so it can move to another app
+const LIB_CORE_FORBIDDEN = {
+  group: [
+    'react',
+    'react/*',
+    'react-dom',
+    'react-dom/*',
+    '@tanstack/*',
+    'i18next',
+    'react-i18next',
+    'react-router*',
+    'express',
+    'express/*',
+  ],
+  message: 'core модуля lib не зависит от React, React Query, i18n, роутера и Express (ARCHITECTURE.md, правило 16).',
+};
+
+const CLIENT_LIB_APP_IMPORTS = {
+  // Only other lib modules via their public API; nothing from the app and no API contract
+  regex: '^(@/(?!lib/[^/]+$)|@tv-shows/)',
+  message:
+    'Модуль lib не импортирует приложение (pages, components, tasks, stores, api, i18n, shared) и контракт API — только другие модули lib (ARCHITECTURE.md, правило 16).',
+};
+
+const SERVER_LIB_APP_IMPORTS = {
+  group: ['**/modules/*', '**/tasks/*', '**/stores/*', '**/middleware/*', '**/dal/*', '**/shared/*', '@tv-shows/*'],
+  message:
+    'Модуль lib не импортирует приложение (modules, tasks, stores, middleware, dal, shared) и контракт API (ARCHITECTURE.md, правило 16).',
+};
+
+// In flat config a rule declared again replaces the previous one, so every block repeats the shared patterns
+const restrictImports = (...patterns) => ['error', { patterns }];
+
 export default defineConfig([
   globalIgnores(['**/dist']),
   {
@@ -92,6 +132,12 @@ export default defineConfig([
     extends: [tseslint.configs.disableTypeChecked],
   },
   {
+    files: ['client/src/**/*.{ts,tsx}', 'server/src/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': restrictImports(LIB_PUBLIC_API),
+    },
+  },
+  {
     files: ['**/*.tsx'],
     extends: [react.configs.flat.recommended, react.configs.flat['jsx-runtime']],
     settings: { react: { version: 'detect' } },
@@ -105,55 +151,51 @@ export default defineConfig([
     rules: {
       // UI texts come from presenter via i18n; only icon symbols are allowed as raw JSX text
       'react/jsx-no-literals': ['error', { allowedStrings: ['←', '→', '✕'] }],
-      '@typescript-eslint/no-restricted-imports': [
-        'error',
+      '@typescript-eslint/no-restricted-imports': restrictImports(
         {
-          patterns: [
-            {
-              // Allowed: ./logic/usePresenter, components (PascalCase), *.module.css. Types only via import type
-              regex:
-                '^(?!\\./logic/usePresenter$)(?!.*\\.module\\.css$)(?!(?:\\.{1,2}|@)/(?:.*/)?[A-Z][A-Za-z0-9]*$).*$',
-              allowTypeImports: true,
-              caseSensitive: true,
-              message:
-                'View может импортировать только ./logic/usePresenter, компоненты, ui-kit, *.module.css и типы (import type). Логика — в usePresenter.',
-            },
-          ],
+          // Allowed: ./logic/usePresenter, components (PascalCase), *.module.css. Types only via import type
+          regex: '^(?!\\./logic/usePresenter$)(?!.*\\.module\\.css$)(?!(?:\\.{1,2}|@)/(?:.*/)?[A-Z][A-Za-z0-9]*$).*$',
+          allowTypeImports: true,
+          caseSensitive: true,
+          message:
+            'View может импортировать только ./logic/usePresenter, компоненты, ui-kit, *.module.css и типы (import type). Логика — в usePresenter.',
         },
-      ],
+        LIB_PUBLIC_API,
+      ),
       'no-restricted-syntax': ['error', ...VIEW_SYNTAX, ...moduleSyntax(VIEW_EXPORT_NAME)],
     },
   },
   {
     files: ['client/src/**/logic/usePresenter.ts'],
     rules: {
-      '@typescript-eslint/no-restricted-imports': [
-        'error',
+      '@typescript-eslint/no-restricted-imports': restrictImports(
         {
-          patterns: [
-            {
-              group: ['@tanstack/react-query'],
-              allowTypeImports: true,
-              message:
-                'Presenter не вызывает React Query напрямую: оберните запрос в отдельный хук logic/use<Name>.ts (ARCHITECTURE.md, правило 2).',
-            },
-          ],
+          group: ['@tanstack/react-query'],
+          allowTypeImports: true,
+          message:
+            'Presenter не вызывает React Query напрямую: оберните запрос в отдельный хук logic/use<Name>.ts (ARCHITECTURE.md, правило 2).',
         },
-      ],
+        {
+          group: ['@/lib/*'],
+          allowTypeImports: true,
+          message:
+            'Presenter не обращается к lib напрямую: core вызывают таски, адаптеры-хуки — хуки в logic/ (ARCHITECTURE.md, правило 16).',
+        },
+      ),
       'no-restricted-syntax': ['error', ...moduleSyntax(PRESENTER_EXPORT_NAME)],
     },
   },
   {
     // Rule 3: all component hooks live in logic/; only universal hooks live in shared/hooks/
     files: ['client/src/**/use*.ts'],
-    ignores: ['client/src/**/logic/**', 'client/src/shared/hooks/**'],
+    ignores: ['client/src/**/logic/**', 'client/src/shared/hooks/**', 'client/src/lib/*/adapters/**'],
     rules: {
       'no-restricted-syntax': [
         'error',
         {
           selector: 'Program',
           message:
-            'Хуки компонента лежат в папке logic/, универсальные — в src/shared/hooks/ (ARCHITECTURE.md, правила 3 и 4).',
+            'Хуки компонента лежат в папке logic/, универсальные — в src/shared/hooks/, хуки модуля lib — в его adapters/ (ARCHITECTURE.md, правила 3, 4 и 16).',
         },
       ],
     },
@@ -162,31 +204,27 @@ export default defineConfig([
     // Rule 8: tasks are plain functions independent of React, i18n, routing and UI
     files: ['client/src/**/tasks/**/*.{ts,tsx}'],
     rules: {
-      '@typescript-eslint/no-restricted-imports': [
-        'error',
+      '@typescript-eslint/no-restricted-imports': restrictImports(
         {
-          patterns: [
-            {
-              group: [
-                'react',
-                'react/*',
-                'react-dom',
-                'react-dom/*',
-                '@tanstack/*',
-                'i18next',
-                'react-i18next',
-                '@/i18n/*',
-                'react-router*',
-                '@/ui-kit/*',
-                '@/components/*',
-                '@/pages/*',
-                '*.module.css',
-              ],
-              message: 'Таски не зависят от React, React Query, i18n, роутера и UI (ARCHITECTURE.md, правило 8).',
-            },
+          group: [
+            'react',
+            'react/*',
+            'react-dom',
+            'react-dom/*',
+            '@tanstack/*',
+            'i18next',
+            'react-i18next',
+            '@/i18n/*',
+            'react-router*',
+            '@/ui-kit/*',
+            '@/components/*',
+            '@/pages/*',
+            '*.module.css',
           ],
+          message: 'Таски не зависят от React, React Query, i18n, роутера и UI (ARCHITECTURE.md, правило 8).',
         },
-      ],
+        LIB_PUBLIC_API,
+      ),
       'no-restricted-syntax': [
         'error',
         {
@@ -237,18 +275,54 @@ export default defineConfig([
     // Rule 13: backend tasks know nothing about HTTP — they get plain arguments and return data
     files: ['server/src/**/tasks/**/*.ts'],
     rules: {
-      '@typescript-eslint/no-restricted-imports': [
+      '@typescript-eslint/no-restricted-imports': restrictImports(
+        {
+          group: ['express', 'express/*', 'cors', '**/routes', '**/middleware/*'],
+          message: 'Таски бэкенда не знают про HTTP: без express, req/res и статусов (ARCHITECTURE.md, правило 13).',
+        },
+        LIB_PUBLIC_API,
+      ),
+    },
+  },
+  {
+    // Rule 16: a lib module is self-contained — it does not depend on the app
+    files: ['client/src/lib/**/*.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': restrictImports(CLIENT_LIB_APP_IMPORTS),
+    },
+  },
+  {
+    files: ['client/src/lib/*/core/**/*.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': restrictImports(CLIENT_LIB_APP_IMPORTS, LIB_CORE_FORBIDDEN),
+      'no-restricted-syntax': [
         'error',
         {
-          patterns: [
-            {
-              group: ['express', 'express/*', 'cors', '**/routes', '**/middleware/*'],
-              message:
-                'Таски бэкенда не знают про HTTP: без express, req/res и статусов (ARCHITECTURE.md, правило 13).',
-            },
-          ],
+          selector: 'CallExpression[callee.name=/^use[A-Z]/]',
+          message: 'В core модуля lib нет хуков: хуки — в adapters/ (ARCHITECTURE.md, правило 16).',
+        },
+        {
+          // This block replaces the hooks-location rule for core files, so declaring a hook is forbidden here explicitly
+          selector: 'Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[id.name=/^use[A-Z]/]',
+          message: 'В core модуля lib не объявляются хуки: хуки — в adapters/ (ARCHITECTURE.md, правило 16).',
+        },
+        {
+          selector: 'JSXElement, JSXFragment',
+          message: 'В core модуля lib нет JSX (ARCHITECTURE.md, правило 16).',
         },
       ],
+    },
+  },
+  {
+    files: ['server/src/lib/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': restrictImports(SERVER_LIB_APP_IMPORTS),
+    },
+  },
+  {
+    files: ['server/src/lib/*/core/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': restrictImports(SERVER_LIB_APP_IMPORTS, LIB_CORE_FORBIDDEN),
     },
   },
   prettier,
