@@ -49,7 +49,7 @@ src/
   components/     ← общие компоненты приложения (используются в 2+ местах или нужны на всех страницах)
   tasks/          ← общие таски (нужны в 2+ местах) и таски уровня приложения (showToast, dismissToast, fetchCurrentUser)
   stores/         ← сущности (Entity): createStore + сторы — «база данных», только get / set (toastsStore)
-  lib/            ← обвязки над сторонними API и модулями: core + adapters, публичный API через index.ts (правило 16)
+  lib/            ← обвязки над сторонними API и модулями: core + adapters, публичный API через index.ts (правило 16): featureFlags (подписка на SSE + адаптер showCardDesign)
   ui-kit/         ← базовые компоненты: Button, Input, SearchInput, Heading, Text, Badge, Link, Image, Chip, Spinner, Drawer, Toast
   shared/
     hooks/        ← универсальные хуки, не привязанные к предметной области

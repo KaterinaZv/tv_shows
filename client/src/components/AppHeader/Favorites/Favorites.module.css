@@ -19,6 +19,11 @@
   display: flex;
 }
 
+/* Design "poster": cards in a grid inside the drawer */
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
 @media (min-width: 768px) {
   .label {
     display: inline;

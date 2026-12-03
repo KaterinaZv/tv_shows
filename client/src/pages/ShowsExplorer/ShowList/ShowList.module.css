@@ -9,3 +9,15 @@
 .item {
   display: flex;
 }
+
+/* Design "poster": two columns on a phone, as many as fit on wider screens */
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+}

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 
 import { ROUTES } from '@/shared/constants/routes';
 import { useCurrentUser } from '@/shared/hooks/useCurrentUser';
+import { useShowCardDesign } from '@/shared/hooks/useShowCardDesign';
 import { showToast } from '@/tasks/showToast';
 
 import styles from '../ShowCard.module.css';
@@ -15,11 +16,14 @@ export const usePresenter = ({ show }: Props) => {
   const navigate = useNavigate();
   const { isAuthenticated } = useCurrentUser();
   const { mutate, isPending } = useToggleFavorite();
+  // Feature flag showCardDesign: switches the design for everyone, live
+  const design = useShowCardDesign();
   // Optimistic: while the request is in flight the star already shows the new state
   const isFavorite = isPending ? !show.isFavorite : show.isFavorite;
   const rating = show.rating ? `★ ${show.rating.toFixed(1)}` : null;
 
   return {
+    containerClassName: design === 'poster' ? `${styles.container} ${styles.posterDesign}` : styles.container,
     title: show.name,
     posterUrl: show.imageUrl,
     posterAlt: t('show.posterAlt', { title: show.name }),

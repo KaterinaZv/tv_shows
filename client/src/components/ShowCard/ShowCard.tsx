@@ -11,6 +11,7 @@ import type { Props } from './types';
 
 export const ShowCard = (props: Props) => {
   const {
+    containerClassName,
     title,
     posterUrl,
     posterAlt,
@@ -31,7 +32,7 @@ export const ShowCard = (props: Props) => {
   } = usePresenter(props);
 
   return (
-    <div className={styles.container}>
+    <div className={containerClassName}>
       <article className={styles.card}>
         <div className={styles.poster}>
           {posterUrl ? (
@@ -61,7 +62,9 @@ export const ShowCard = (props: Props) => {
 
         <div className={bodyClassName}>
           <Heading level={3}>{title}</Heading>
-          <Text variant="caption">{meta}</Text>
+          <Text variant="caption" className={styles.meta}>
+            {meta}
+          </Text>
           <ul className={styles.genres}>
             {genres.map((genre) => (
               <li key={genre}>
