@@ -1,14 +1,19 @@
 import { ShowCard } from '@/components/ShowCard/ShowCard';
 
+import { usePresenter } from './logic/usePresenter';
 import styles from './ShowList.module.css';
 import type { Props } from './types';
 
-export const ShowList = ({ shows }: Props) => (
-  <ul className={styles.list}>
-    {shows.map((show) => (
-      <li key={show.id} className={styles.item}>
-        <ShowCard show={show} />
-      </li>
-    ))}
-  </ul>
-);
+export const ShowList = (props: Props) => {
+  const { shows, listClassName } = usePresenter(props);
+
+  return (
+    <ul className={listClassName}>
+      {shows.map((show) => (
+        <li key={show.id} className={styles.item}>
+          <ShowCard show={show} />
+        </li>
+      ))}
+    </ul>
+  );
+};

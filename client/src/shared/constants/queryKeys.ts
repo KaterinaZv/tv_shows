@@ -5,3 +5,6 @@ export const FAVORITES_QUERY_KEY = ['favorites'] as const;
 
 // Who is logged in: login and logout change it, and with it everything personal (favorites, stars)
 export const CURRENT_USER_QUERY_KEY = ['currentUser'] as const;
+
+// Feature flags: loaded once, then kept up to date by the server-sent events stream
+export const FEATURE_FLAGS_QUERY_KEY = ['featureFlags'] as const;

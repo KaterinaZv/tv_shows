@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useShowCardDesign } from '@/shared/hooks/useShowCardDesign';
+
 import { NO_FAVORITES } from '../constants';
+import styles from '../Favorites.module.css';
 import { useFavorites } from './useFavorites';
 
 export const usePresenter = () => {
@@ -10,7 +13,10 @@ export const usePresenter = () => {
   const { data, isPending, isError } = useFavorites();
   const count = data?.count ?? 0;
 
+  const design = useShowCardDesign();
+
   return {
+    listClassName: design === 'poster' ? `${styles.list} ${styles.grid}` : styles.list,
     isOpen,
     count,
     buttonIcon: '★',

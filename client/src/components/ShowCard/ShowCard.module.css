@@ -133,3 +133,77 @@
     -webkit-line-clamp: 5;
   }
 }
+
+/* Design "poster" (feature flag showCardDesign): the poster fills the card, text sits on a gradient over it */
+.posterDesign .card {
+  flex-direction: column;
+  height: 100%;
+  animation: appear 300ms ease;
+}
+
+.posterDesign .poster {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 2 / 3;
+}
+
+.posterDesign .body {
+  /* Light text on the dark gradient in both themes: ui-kit Heading and Text read these tokens */
+  --color-text: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.78);
+  --color-accent-strong: #c9bbff;
+  --color-accent-soft: rgba(255, 255, 255, 0.16);
+
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  gap: 6px;
+  padding: 40px 12px 12px;
+  background: linear-gradient(to top, rgba(8, 9, 13, 0.96) 45%, rgba(8, 9, 13, 0.6) 75%, transparent);
+}
+
+/* The rating sits on the poster, so the text does not need room for it */
+.posterDesign .bodyWithRating {
+  padding-right: 12px;
+}
+
+.posterDesign .summary {
+  display: none;
+}
+
+/* Mobile first: a narrow poster card keeps the title, one line of meta and the link — genres come back when there is room */
+.posterDesign .genres {
+  display: none;
+}
+
+.posterDesign .meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@container (min-width: 220px) {
+  .posterDesign .genres {
+    display: flex;
+  }
+}
+
+/* Description shows up on hover or keyboard focus inside the card */
+.posterDesign .card:hover .summary,
+.posterDesign .card:focus-within .summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+}
+
+.posterDesign .link {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}

@@ -10,6 +10,7 @@ import { usePresenter } from './logic/usePresenter';
 
 export const Favorites = () => {
   const {
+    listClassName,
     isOpen,
     count,
     buttonIcon,
@@ -44,7 +45,7 @@ export const Favorites = () => {
         {isLoading ? <Spinner label={loadingLabel} /> : null}
         {isEmpty ? <Text variant="muted">{emptyText}</Text> : null}
         {isError ? <Text variant="muted">{errorText}</Text> : null}
-        <ul className={styles.list}>
+        <ul className={listClassName}>
           {shows.map((show) => (
             <li key={show.id} className={styles.item}>
               <ShowCard show={show} />
