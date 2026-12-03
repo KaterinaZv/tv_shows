@@ -471,10 +471,14 @@ server/src/
     favorites/
       routes.ts         ← GET / POST / DELETE /api/favorites (только для вошедших)
       tasks/            ← getFavorites, addToFavorites, removeFromFavorites
+    featureFlags/
+      constants.ts      ← описания всех флагов (тип, варианты, значение по умолчанию)
+      featureFlags.ts   ← экземпляр lib/featureFlags: наши описания + featureFlagsStore
+      routes.ts         ← адаптер lib/featureFlags для Express: GET /, /set, /stream (SSE)
   tasks/                ← общие таски (используются в 2+ модулях или в middleware): fetchTvmaze (кеш), mapTvmazeShow, markFavorites, getSessionEmail
-  stores/               ← сторы в памяти, только get / set (правило 9): tvmazeCacheStore, sessionsStore, favoritesStore
+  stores/               ← сторы в памяти, только get / set (правило 9): tvmazeCacheStore, sessionsStore, favoritesStore, featureFlagsStore
   dal/                  ← createHttpClient (обвязка над fetch) + tvmaze (клиент с базовым URL TVmaze) (правило 12)
-  lib/                  ← обвязки над сторонними модулями (например, отправка почты): core + adapters (правило 16)
+  lib/                  ← обвязки над сторонними модулями: featureFlags (core + адаптер express), ttlCache (кеш с TTL поверх любого стора) (правило 16)
   middleware/           ← общие middleware: cors, authenticate, requireAuth, errorHandler (доменные ошибки → HTTP)
   shared/               ← общие constants / env / errors / types / utils
 ```

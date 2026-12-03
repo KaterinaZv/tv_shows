@@ -25,3 +25,6 @@ services:
         value: '0'
       - key: CLIENT_ORIGIN
         value: https://katerinazv.github.io
+      # Secret for GET /api/feature-flags/set?...&key=; Render generates it, see the value in the dashboard
+      - key: FEATURE_FLAGS_KEY
+        generateValue: true
