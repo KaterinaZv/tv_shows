@@ -49,7 +49,7 @@ src/
   components/     ← общие компоненты приложения (используются в 2+ местах или нужны на всех страницах)
   tasks/          ← общие таски (нужны в 2+ местах) и таски уровня приложения (showToast, dismissToast, fetchCurrentUser)
   stores/         ← сущности (Entity): createStore + сторы — «база данных», только get / set (toastsStore)
-  lib/            ← обвязки над сторонними API и модулями: core + adapters, публичный API через index.ts (правило 16): featureFlags (подписка на SSE + адаптер showCardDesign)
+  lib/            ← обвязки над сторонними API и модулями: core + adapters, публичный API через index.ts (правило 16): featureFlags (подписка на SSE + адаптер showCardDesign), storage (безопасная работа с localStorage)
   ui-kit/         ← базовые компоненты: Button, Input, SearchInput, Heading, Text, Badge, Link, Image, Chip, Spinner, Drawer, Toast
   shared/
     hooks/        ← универсальные хуки, не привязанные к предметной области
@@ -583,7 +583,7 @@ export const getAddressByCoordinates = (coordinates: Coordinates, fetcher: Fetch
 
 ### Кто использует модуль
 
-- **Функции ядра и адаптеров** вызывают **таски** (`logic/tasks/`, `src/tasks/`).
+- **Функции ядра и адаптеров** вызывают **таски** (`logic/tasks/`, `src/tasks/`) и **DAL** (`api/`): например, `api/authToken.ts` хранит токен через `lib/storage`.
 - **Хуки-адаптеры** вызывают **хуки в `logic/`** компонента.
 - **View и presenter** к `lib` не обращаются (правила 2 и 15): presenter получает данные через таски и хуки в `logic/`.
 
