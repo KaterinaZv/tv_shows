@@ -1,7 +1,7 @@
 import type { ShowData } from '@tv-shows/shared/shows';
 
 import type { TvmazeShow } from '../shared/types/tvmaze';
-import { stripHtml } from '../shared/utils';
+import { stripHtml } from '../shared/utils/stripHtml';
 
 // TVmaze DTO → the app's show data
 export const mapTvmazeShow = (show: TvmazeShow): ShowData => ({

@@ -3,3 +3,9 @@ export type Props = {
   totalPages: number;
   onPageChange: (page: number) => void;
 };
+
+export type PageButtonData = {
+  number: number;
+  ariaLabel: string;
+  isCurrent: boolean;
+};

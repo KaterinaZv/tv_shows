@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useShowCardDesign } from '@/shared/hooks/useShowCardDesign';
+import { joinClassNames } from '@/shared/utils/joinClassNames';
 
 import { NO_FAVORITES } from '../constants';
 import styles from '../Favorites.module.css';
@@ -16,7 +17,7 @@ export const usePresenter = () => {
   const design = useShowCardDesign();
 
   return {
-    listClassName: design === 'poster' ? `${styles.list} ${styles.grid}` : styles.list,
+    listClassName: joinClassNames(styles.list, design === 'poster' && styles.grid),
     isOpen,
     count,
     buttonIcon: '★',

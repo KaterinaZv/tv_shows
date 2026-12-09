@@ -1,7 +1,7 @@
 import type { ApiErrorResponse } from '@tv-shows/shared/shows';
 import { Router } from 'express';
 
-import { parsePositiveInt } from '../../shared/utils';
+import { parsePositiveInt } from '../../shared/utils/parsePositiveInt';
 import { addToFavorites } from './tasks/addToFavorites';
 import { getFavorites } from './tasks/getFavorites';
 import { removeFromFavorites } from './tasks/removeFromFavorites';

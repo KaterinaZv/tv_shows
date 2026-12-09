@@ -2,7 +2,7 @@ import type { ApiErrorResponse } from '@tv-shows/shared/shows';
 import { Router } from 'express';
 
 import { getShowsPage } from './tasks/getShowsPage';
-import { parseShowsPageQuery } from './utils';
+import { parseShowsPageQuery } from './utils/parseShowsPageQuery';
 
 export const showsRoutes = Router();
 

@@ -1,3 +1,4 @@
+import { joinClassNames } from '../../utils/joinClassNames';
 import styles from '../Text.module.css';
 import type { Props } from '../types';
 
@@ -5,5 +6,5 @@ export const usePresenter = ({ children, as = 'p', variant = 'body', className, 
   children,
   role,
   Tag: as,
-  className: [styles.text, styles[variant], className].filter(Boolean).join(' '),
+  className: joinClassNames(styles.text, styles[variant], className),
 });

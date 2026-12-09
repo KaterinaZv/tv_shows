@@ -2,8 +2,8 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 import { SHOWS_PAGE_QUERY_KEY } from '../constants';
 import type { ShowsPageParams } from '../types';
-import { shouldRetrySearch } from '../utils';
 import { fetchShowsPage } from './tasks/fetchShowsPage';
+import { shouldRetrySearch } from './utils/shouldRetrySearch';
 
 export const useShowsPage = ({ query, genres, page }: ShowsPageParams) =>
   useQuery({

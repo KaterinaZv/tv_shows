@@ -1,8 +1,9 @@
 import type { Show } from '@tv-shows/shared/shows';
 import type { TFunction } from 'i18next';
 
-const getYear = (date: string | null) => date?.slice(0, 4) ?? null;
+import { getYear } from './getYear';
 
+// "2017", "2017 — 2020" or "2022 — present"
 export const formatYears = ({ premiered, ended, status }: Show, t: TFunction) => {
   const startYear = getYear(premiered);
   const endYear = getYear(ended);
