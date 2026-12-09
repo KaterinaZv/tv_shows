@@ -11,7 +11,7 @@ export const ShowList = (props: Props) => {
     <ul className={listClassName}>
       {shows.map((show) => (
         <li key={show.id} className={styles.item}>
-          <ShowCard show={show} />
+          <ShowCard show={show} source="search" />
         </li>
       ))}
     </ul>

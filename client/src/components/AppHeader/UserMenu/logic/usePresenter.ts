@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { ROUTES } from '@/shared/constants/routes';
 import { useCurrentUser } from '@/shared/hooks/useCurrentUser';
 import { showToast } from '@/tasks/showToast';
+import { trackEvent } from '@/tasks/trackEvent';
 
 import { useLogout } from './useLogout';
 
@@ -24,6 +25,10 @@ export const usePresenter = () => {
     logoutLabel: t('auth.logout'),
     isLoggingOut,
     handleLogin: () => void navigate(ROUTES.login),
-    handleLogout: () => mutate(undefined, { onSettled: () => showToast(t('auth.loggedOut')) }),
+    handleLogout: () => {
+      // Tracked before the token is dropped: the event still belongs to the user
+      trackEvent({ name: 'logged_out', params: {} });
+      mutate(undefined, { onSettled: () => showToast(t('auth.loggedOut')) });
+    },
   };
 };

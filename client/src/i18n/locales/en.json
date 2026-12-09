@@ -86,5 +86,93 @@
     "welcome": "Logged in as {{email}}",
     "loggedOut": "You have logged out",
     "loginRequired": "Log in to add shows to favorites"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "What people do in the app: users and anonymous visitors. Data lives in server memory and is reset when the server restarts.",
+    "loadError": "Failed to load analytics. Try again later.",
+    "empty": "No events yet. Use the app and they will appear here within a few seconds.",
+    "access": {
+      "title": "Admin key required",
+      "text": "Analytics shows every user's actions, so it is protected by a key.",
+      "label": "Admin key",
+      "submit": "Open analytics",
+      "rejected": "Wrong key. Check it and try again."
+    },
+    "list": {
+      "users": "Users",
+      "noUsers": "Nobody has logged in yet.",
+      "anonymous": "Anonymous",
+      "noAnonymous": "No anonymous actions yet.",
+      "allAnonymous": "All anonymous actions",
+      "visitor": "Guest {{id}}",
+      "loggedInAs": "Logged in as {{emails}}",
+      "events_one": "{{count}} event",
+      "events_other": "{{count}} events",
+      "sessions_one": "{{count}} session",
+      "sessions_other": "{{count}} sessions",
+      "visitors_one": "{{count}} browser",
+      "visitors_other": "{{count}} browsers"
+    },
+    "timeline": {
+      "placeholder": "Select a user to see their history.",
+      "empty": "No actions yet.",
+      "loadError": "Failed to load the history.",
+      "session": "Session · {{date}}",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "underMinute": "under a minute",
+      "notLoggedIn": "not logged in"
+    },
+    "pages": {
+      "home": "Search",
+      "login": "Login"
+    },
+    "sources": {
+      "search": "in search results",
+      "favorites": "in favorites"
+    },
+    "loginReasons": {
+      "invalid_email": "the email does not look valid",
+      "rejected": "the server rejected the email",
+      "network": "the server did not respond",
+      "server": "server error"
+    },
+    "details": {
+      "session": "Language {{language}} · screen {{width}}px",
+      "referrer": "came from {{referrer}}",
+      "query": "Query “{{query}}”",
+      "httpStatus": "HTTP {{status}}",
+      "noResponse": "no response"
+    },
+    "events": {
+      "sessionFirst": "First visit",
+      "sessionReturning": "Returned to the site",
+      "pageViewed": "Page: {{page}}",
+      "searchFound_one": "Search “{{query}}” — {{count}} show found",
+      "searchFound_other": "Search “{{query}}” — {{count}} shows found",
+      "searchEmpty": "Search “{{query}}” — nothing found",
+      "searchFailed": "Search “{{query}}” failed",
+      "searchRetried": "Search “{{query}}” retried",
+      "searchCleared": "Search “{{query}}” cleared",
+      "genreSelected": "Genre selected: {{genre}}",
+      "genreUnselected": "Genre unselected: {{genre}}",
+      "genresReset": "Genres reset: {{genres}}",
+      "pageChanged": "Results page {{from}} → {{to}}",
+      "showLinkOpened": "Opened “{{show}}” on TVmaze",
+      "favoriteAdded": "Added “{{show}}” to favorites",
+      "favoriteRemoved": "Removed “{{show}}” from favorites",
+      "favoriteFailed": "Failed to update favorites: “{{show}}”",
+      "favoriteGuestClicked": "Star on “{{show}}” without login → login page",
+      "favoritesOpened_one": "Favorites opened ({{count}} show)",
+      "favoritesOpened_other": "Favorites opened ({{count}} shows)",
+      "loginSucceeded": "Logged in",
+      "loginFailed": "Login failed",
+      "loggedOut": "Logged out",
+      "languageChanged": "Language {{from}} → {{to}}",
+      "featureFlagExposed": "Feature flag {{name}}: {{value}}",
+      "offline": "Connection lost",
+      "online": "Connection restored"
+    }
   }
 }

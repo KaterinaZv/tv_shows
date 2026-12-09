@@ -48,7 +48,7 @@ export const Favorites = () => {
         <ul className={listClassName}>
           {shows.map((show) => (
             <li key={show.id} className={styles.item}>
-              <ShowCard show={show} />
+              <ShowCard show={show} source="favorites" />
             </li>
           ))}
         </ul>
