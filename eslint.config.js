@@ -1,3 +1,5 @@
+import path from 'node:path';
+
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier';
@@ -90,6 +92,60 @@ const SERVER_LIB_APP_IMPORTS = {
 // In flat config a rule declared again replaces the previous one, so every block repeats the shared patterns
 const restrictImports = (...patterns) => ['error', { patterns }];
 
+// Names exported by a module: `export const a = …`, `export function b() {}`
+const getExportedNames = (program) =>
+  program.body.flatMap((statement) => {
+    if (statement.type !== 'ExportNamedDeclaration' || !statement.declaration) return [];
+
+    const { declaration } = statement;
+
+    if (declaration.type === 'VariableDeclaration') return declaration.declarations.map((item) => item.id.name);
+    if (declaration.type === 'FunctionDeclaration' && declaration.id) return [declaration.id.name];
+
+    return [];
+  });
+
+const getFileName = (filename) => path.basename(filename).replace(/\.tsx?$/, '');
+
+// Rule 17: project-specific checks that standard ESLint rules cannot express
+const localPlugin = {
+  rules: {
+    'utils-file-name': {
+      meta: {
+        type: 'problem',
+        schema: [],
+        messages: {
+          mismatch:
+            'Файл утилиты называется так же, как функция, которую он экспортирует: {{name}}.ts → export const {{name}} (ARCHITECTURE.md, правило 17).',
+        },
+      },
+      create: (context) => ({
+        'Program:exit': (program) => {
+          const name = getFileName(context.filename);
+
+          if (!getExportedNames(program).includes(name))
+            context.report({ node: program, messageId: 'mismatch', data: { name } });
+        },
+      }),
+    },
+    'utils-single-export': {
+      meta: {
+        type: 'suggestion',
+        schema: [],
+        messages: {
+          several:
+            'Одна утилита — один файл. Несколько функций в файле — только если они всегда меняются вместе (ARCHITECTURE.md, правило 17).',
+        },
+      },
+      create: (context) => ({
+        'Program:exit': (program) => {
+          if (getExportedNames(program).length > 1) context.report({ node: program, messageId: 'several' });
+        },
+      }),
+    },
+  },
+};
+
 export default defineConfig([
   globalIgnores(['**/dist']),
   {
@@ -110,6 +166,7 @@ export default defineConfig([
     },
     plugins: {
       'simple-import-sort': simpleImportSort,
+      local: localPlugin,
     },
     rules: {
       'simple-import-sort/imports': 'error',
@@ -323,6 +380,14 @@ export default defineConfig([
     files: ['server/src/lib/*/core/**/*.ts'],
     rules: {
       '@typescript-eslint/no-restricted-imports': restrictImports(SERVER_LIB_APP_IMPORTS, LIB_CORE_FORBIDDEN),
+    },
+  },
+  {
+    // Rule 17: one utility — one file, named after the function
+    files: ['client/src/**/utils/**/*.ts', 'server/src/**/utils/**/*.ts'],
+    rules: {
+      'local/utils-file-name': 'error',
+      'local/utils-single-export': 'warn',
     },
   },
   prettier,
