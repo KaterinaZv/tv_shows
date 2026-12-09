@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
-import { getErrorStatus } from '@/api/utils/getErrorStatus';
+import { isForbiddenError } from '@/api/utils/isForbiddenError';
 
 import { NO_ANONYMOUS, NO_USERS, SEARCH_PARAMS } from '../constants';
 import type { AnalyticsSubject } from '../types';
@@ -15,7 +15,9 @@ export const usePresenter = () => {
   const adminKey = searchParams.get(SEARCH_PARAMS.key) ?? '';
   const subject = parseSubject(searchParams);
   const { data, isPending, isError, error } = useAnalyticsUsers(adminKey);
-  const isAccessDenied = getErrorStatus(error) === 403;
+  const isAccessDenied = isForbiddenError(error);
+  // After a 403 React Query still keeps the last successful answer: it must not be shown next to the key form
+  const hasData = Boolean(data) && !isAccessDenied;
   const users = data?.users ?? NO_USERS;
   const anonymous = data?.anonymous ?? NO_ANONYMOUS;
 
@@ -29,8 +31,8 @@ export const usePresenter = () => {
     isKeyRejected: isAccessDenied && adminKey.length > 0,
     isError: isError && !isAccessDenied,
     errorText: t('analytics.loadError'),
-    hasData: Boolean(data),
-    isEmpty: Boolean(data) && users.length === 0 && anonymous.eventsCount === 0,
+    hasData,
+    isEmpty: hasData && users.length === 0 && anonymous.eventsCount === 0,
     emptyText: t('analytics.empty'),
     users,
     anonymous,
