@@ -45,11 +45,11 @@ package.json      ← npm workspaces, общие ESLint / Prettier / git-хук�
 src/
   main.tsx        ← точка входа: провайдеры (React Query, i18n, HashRouter) и рендер <App />. Не компонент, правила View на него не распространяются
   App/            ← корневой компонент: шапка приложения + страница по маршруту (`useRoutes`, таблица маршрутов в `constants.tsx`)
-  pages/          ← страницы (ShowsExplorer, Login). Каждая страница — компонент по правилам View + Presenter, внутри — дерево её компонентов
+  pages/          ← страницы (ShowsExplorer, Login, Analytics). Каждая страница — компонент по правилам View + Presenter, внутри — дерево её компонентов
   components/     ← общие компоненты приложения (используются в 2+ местах или нужны на всех страницах)
-  tasks/          ← общие таски (нужны в 2+ местах) и таски уровня приложения (showToast, dismissToast, fetchCurrentUser)
-  stores/         ← сущности (Entity): createStore + сторы — «база данных», только get / set (toastsStore)
-  lib/            ← обвязки над сторонними API и модулями: core + adapters, публичный API через index.ts (правило 16): featureFlags (подписка на SSE + адаптер showCardDesign), storage (безопасная работа с localStorage)
+  tasks/          ← общие таски (нужны в 2+ местах) и таски уровня приложения (showToast, dismissToast, fetchCurrentUser, trackEvent, flushEvents, startAnalytics)
+  stores/         ← сущности (Entity): createStore + сторы — «база данных», только get / set (toastsStore, analyticsQueueStore — неотправленные события аналитики)
+  lib/            ← обвязки над сторонними API и модулями: core + adapters, публичный API через index.ts (правило 16): featureFlags (подписка на SSE + адаптер showCardDesign), storage (безопасная работа с localStorage), analytics (id браузера и сессии, очередь событий, отправка по таймеру и при скрытии страницы)
   ui-kit/         ← базовые компоненты: Button, Input, SearchInput, Heading, Text, Badge, Link, Image, Chip, Spinner, Drawer, Toast
   shared/
     hooks/        ← универсальные хуки, не привязанные к предметной области
@@ -477,11 +477,14 @@ server/src/
       constants.ts      ← описания всех флагов (тип, варианты, значение по умолчанию)
       featureFlags.ts   ← экземпляр lib/featureFlags: наши описания + featureFlagsStore
       routes.ts         ← адаптер lib/featureFlags для Express: GET /, /set, /stream (SSE)
+    analytics/
+      routes.ts         ← POST /api/analytics/events (все), GET /users и истории действий (только с ключом администратора)
+      tasks/            ← recordEvents, getAnalyticsUsers, getUserTimeline, getAnonymousTimeline
   tasks/                ← общие таски (используются в 2+ модулях или в middleware): fetchTvmaze (кеш), mapTvmazeShow, markFavorites, getSessionEmail
-  stores/               ← сторы в памяти, только get / set (правило 9): tvmazeCacheStore, sessionsStore, favoritesStore, featureFlagsStore
+  stores/               ← сторы в памяти, только get / set (правило 9): tvmazeCacheStore, sessionsStore, favoritesStore, featureFlagsStore, analyticsEventsStore
   dal/                  ← createHttpClient (обвязка над fetch) + tvmaze (клиент с базовым URL TVmaze) (правило 12)
   lib/                  ← обвязки над сторонними модулями: featureFlags (core + адаптер express), ttlCache (кеш с TTL поверх любого стора) (правило 16)
-  middleware/           ← общие middleware: cors, authenticate, requireAuth, errorHandler (доменные ошибки → HTTP)
+  middleware/           ← общие middleware: cors, authenticate, requireAuth, requireAdminKey, errorHandler (доменные ошибки → HTTP)
   shared/               ← общие constants / env / errors / types и utils/ (одна функция — один файл)
 ```
 

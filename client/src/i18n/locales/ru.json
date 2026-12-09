@@ -90,5 +90,105 @@
     "welcome": "Вы вошли как {{email}}",
     "loggedOut": "Вы вышли из аккаунта",
     "loginRequired": "Войдите, чтобы добавлять сериалы в избранное"
+  },
+  "analytics": {
+    "title": "Аналитика",
+    "subtitle": "Что делают в приложении пользователи и анонимные посетители. Данные хранятся в памяти сервера и стираются при его перезапуске.",
+    "loadError": "Не удалось загрузить аналитику. Попробуйте позже.",
+    "empty": "Событий пока нет. Пройдитесь по приложению — через несколько секунд они появятся здесь.",
+    "access": {
+      "title": "Нужен ключ администратора",
+      "text": "Аналитика показывает действия всех пользователей, поэтому она закрыта ключом.",
+      "label": "Ключ администратора",
+      "submit": "Открыть аналитику",
+      "rejected": "Неверный ключ. Проверьте и попробуйте ещё раз."
+    },
+    "list": {
+      "users": "Пользователи",
+      "noUsers": "Пока никто не входил.",
+      "anonymous": "Анонимные",
+      "noAnonymous": "Анонимных действий пока нет.",
+      "allAnonymous": "Все анонимные действия",
+      "visitor": "Гость {{id}}",
+      "loggedInAs": "Вход как {{emails}}",
+      "events_one": "{{count}} событие",
+      "events_few": "{{count}} события",
+      "events_many": "{{count}} событий",
+      "events_other": "{{count}} события",
+      "sessions_one": "{{count}} сессия",
+      "sessions_few": "{{count}} сессии",
+      "sessions_many": "{{count}} сессий",
+      "sessions_other": "{{count}} сессии",
+      "visitors_one": "{{count}} браузер",
+      "visitors_few": "{{count}} браузера",
+      "visitors_many": "{{count}} браузеров",
+      "visitors_other": "{{count}} браузера"
+    },
+    "timeline": {
+      "placeholder": "Выберите пользователя, чтобы увидеть историю его действий.",
+      "empty": "Действий пока нет.",
+      "loadError": "Не удалось загрузить историю.",
+      "session": "Сессия · {{date}}",
+      "minutes_one": "{{count}} мин",
+      "minutes_few": "{{count}} мин",
+      "minutes_many": "{{count}} мин",
+      "minutes_other": "{{count}} мин",
+      "underMinute": "меньше минуты",
+      "notLoggedIn": "без входа"
+    },
+    "pages": {
+      "home": "Поиск",
+      "login": "Вход"
+    },
+    "sources": {
+      "search": "в результатах поиска",
+      "favorites": "в избранном"
+    },
+    "loginReasons": {
+      "invalid_email": "email не похож на настоящий",
+      "rejected": "сервер отклонил email",
+      "network": "сервер не ответил",
+      "server": "ошибка сервера"
+    },
+    "details": {
+      "session": "Язык {{language}} · экран {{width}}px",
+      "referrer": "источник: {{referrer}}",
+      "query": "Запрос «{{query}}»",
+      "httpStatus": "HTTP {{status}}",
+      "noResponse": "нет ответа"
+    },
+    "events": {
+      "sessionFirst": "Первый визит",
+      "sessionReturning": "Возвращение на сайт",
+      "pageViewed": "Страница: {{page}}",
+      "searchFound_one": "Поиск «{{query}}» — найден {{count}} сериал",
+      "searchFound_few": "Поиск «{{query}}» — найдено {{count}} сериала",
+      "searchFound_many": "Поиск «{{query}}» — найдено {{count}} сериалов",
+      "searchFound_other": "Поиск «{{query}}» — найдено {{count}} сериала",
+      "searchEmpty": "Поиск «{{query}}» — ничего не найдено",
+      "searchFailed": "Ошибка поиска «{{query}}»",
+      "searchRetried": "Повтор поиска «{{query}}»",
+      "searchCleared": "Поиск «{{query}}» очищен",
+      "genreSelected": "Выбран жанр: {{genre}}",
+      "genreUnselected": "Снят жанр: {{genre}}",
+      "genresReset": "Жанры сброшены: {{genres}}",
+      "pageChanged": "Страница результатов {{from}} → {{to}}",
+      "showLinkOpened": "Переход на TVmaze: «{{show}}»",
+      "favoriteAdded": "В избранное: «{{show}}»",
+      "favoriteRemoved": "Из избранного: «{{show}}»",
+      "favoriteFailed": "Не удалось изменить избранное: «{{show}}»",
+      "favoriteGuestClicked": "Звёздочка у «{{show}}» без входа → страница входа",
+      "favoritesOpened_one": "Открыто избранное ({{count}} сериал)",
+      "favoritesOpened_few": "Открыто избранное ({{count}} сериала)",
+      "favoritesOpened_many": "Открыто избранное ({{count}} сериалов)",
+      "favoritesOpened_other": "Открыто избранное ({{count}} сериала)",
+      "loginSucceeded": "Вход в аккаунт",
+      "loginFailed": "Неудачный вход",
+      "loggedOut": "Выход из аккаунта",
+      "languageChanged": "Язык {{from}} → {{to}}",
+      "featureFlagExposed": "Фича-флаг {{name}}: {{value}}",
+      "offline": "Пропало соединение",
+      "online": "Соединение восстановлено"
+    }
   }
 }

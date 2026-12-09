@@ -1,3 +1,5 @@
+import type { ShowsPageResponse } from '@tv-shows/shared/shows';
+
 export type ShowsPageParams = {
   query: string;
   genres: string[];
@@ -33,4 +35,11 @@ export type SearchFlags = {
   hasResults: boolean;
   isErrorState: boolean;
   isEmpty: boolean;
+};
+
+export type SearchTrackingParams = {
+  searchQuery: string;
+  data: ShowsPageResponse | undefined;
+  error: Error | null;
+  isPlaceholderData: boolean;
 };

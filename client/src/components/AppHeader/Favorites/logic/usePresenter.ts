@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useShowCardDesign } from '@/shared/hooks/useShowCardDesign';
 import { joinClassNames } from '@/shared/utils/joinClassNames';
+import { trackEvent } from '@/tasks/trackEvent';
 
 import { NO_FAVORITES } from '../constants';
 import styles from '../Favorites.module.css';
@@ -32,7 +33,10 @@ export const usePresenter = () => {
     emptyText: t('favorites.empty'),
     isError,
     errorText: t('favorites.loadError'),
-    handleOpen: () => setIsOpen(true),
+    handleOpen: () => {
+      trackEvent({ name: 'favorites_opened', params: { count } });
+      setIsOpen(true);
+    },
     handleClose: () => setIsOpen(false),
   };
 };

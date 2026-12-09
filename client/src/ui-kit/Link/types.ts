@@ -5,4 +5,5 @@ export type Props = {
   href: string;
   isExternal?: boolean;
   className?: string;
+  onClick?: () => void;
 };

@@ -6,6 +6,7 @@ import { useCurrentUser } from '@/shared/hooks/useCurrentUser';
 import { useShowCardDesign } from '@/shared/hooks/useShowCardDesign';
 import { joinClassNames } from '@/shared/utils/joinClassNames';
 import { showToast } from '@/tasks/showToast';
+import { trackEvent } from '@/tasks/trackEvent';
 
 import styles from '../ShowCard.module.css';
 import type { Props } from '../types';
@@ -16,7 +17,7 @@ import { getDisplayedFavorite } from './utils/getDisplayedFavorite';
 import { getFavoriteLabel } from './utils/getFavoriteLabel';
 import { getPosterPlaceholder } from './utils/getPosterPlaceholder';
 
-export const usePresenter = ({ show }: Props) => {
+export const usePresenter = ({ show, source }: Props) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { isAuthenticated } = useCurrentUser();
@@ -25,6 +26,7 @@ export const usePresenter = ({ show }: Props) => {
   const design = useShowCardDesign();
   const isFavorite = getDisplayedFavorite(show.isFavorite, isPending);
   const rating = formatRating(show.rating);
+  const eventParams = { showId: show.id, showName: show.name, source };
 
   return {
     containerClassName: joinClassNames(styles.container, design === 'poster' && styles.posterDesign),
@@ -40,6 +42,7 @@ export const usePresenter = ({ show }: Props) => {
     summary: show.summary || t('show.noSummary'),
     tvmazeUrl: show.url,
     linkLabel: t('show.openOnTvmaze'),
+    handleLinkClick: () => trackEvent({ name: 'show_link_opened', params: eventParams }),
     isFavorite,
     favoriteIcon: isFavorite ? '★' : '☆',
     favoriteLabel: getFavoriteLabel({ title: show.name, isFavorite, isAuthenticated }, t),
@@ -48,6 +51,7 @@ export const usePresenter = ({ show }: Props) => {
     handleFavoriteClick: () => {
       // Favorites are personal: a guest is sent to the login page instead
       if (!isAuthenticated) {
+        trackEvent({ name: 'favorite_guest_clicked', params: eventParams });
         showToast(t('auth.loginRequired'));
         void navigate(ROUTES.login);
 
@@ -57,9 +61,14 @@ export const usePresenter = ({ show }: Props) => {
       mutate(
         { show },
         {
-          onSuccess: (result) =>
-            showToast(t(result.isFavorite ? 'favorites.added' : 'favorites.removed', { title: show.name })),
-          onError: () => showToast(t('favorites.error'), 'error'),
+          onSuccess: (result) => {
+            trackEvent({ name: result.isFavorite ? 'favorite_added' : 'favorite_removed', params: eventParams });
+            showToast(t(result.isFavorite ? 'favorites.added' : 'favorites.removed', { title: show.name }));
+          },
+          onError: () => {
+            trackEvent({ name: 'favorite_failed', params: eventParams });
+            showToast(t('favorites.error'), 'error');
+          },
         },
       );
     },

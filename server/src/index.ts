@@ -4,6 +4,7 @@ import { authenticate } from './middleware/authenticate';
 import { cors } from './middleware/cors';
 import { errorHandler } from './middleware/errorHandler';
 import { requireAuth } from './middleware/requireAuth';
+import { analyticsRoutes } from './modules/analytics/routes';
 import { authRoutes } from './modules/auth/routes';
 import { favoritesRoutes } from './modules/favorites/routes';
 import { featureFlagsRoutes } from './modules/featureFlags/routes';
@@ -22,6 +23,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/shows', showsRoutes);
 app.use('/api/favorites', requireAuth, favoritesRoutes);
 app.use('/api/feature-flags', featureFlagsRoutes);
+app.use('/api/analytics', analyticsRoutes);
 
 app.use(errorHandler);
 

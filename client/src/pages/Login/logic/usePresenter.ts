@@ -5,9 +5,11 @@ import { useNavigate } from 'react-router';
 import { ROUTES } from '@/shared/constants/routes';
 import { useCurrentUser } from '@/shared/hooks/useCurrentUser';
 import { showToast } from '@/tasks/showToast';
+import { trackEvent } from '@/tasks/trackEvent';
 
 import { useLogin } from './useLogin';
 import { getLoginErrorText } from './utils/getLoginErrorText';
+import { getLoginFailureReason } from './utils/getLoginFailureReason';
 import { isValidEmail } from './utils/isValidEmail';
 
 export const usePresenter = () => {
@@ -30,13 +32,20 @@ export const usePresenter = () => {
     if (isPending) return;
 
     if (!isEmailValid) {
+      if (trimmedEmail) trackEvent({ name: 'login_failed', params: { reason: 'invalid_email' } });
+
       setIsHintVisible(trimmedEmail.length > 0);
 
       return;
     }
 
     mutate(trimmedEmail, {
-      onSuccess: (user) => showToast(t('auth.welcome', { email: user.email })),
+      onSuccess: (user) => {
+        trackEvent({ name: 'login_succeeded', params: {} });
+        showToast(t('auth.welcome', { email: user.email }));
+      },
+      onError: (loginError) =>
+        trackEvent({ name: 'login_failed', params: { reason: getLoginFailureReason(loginError) } }),
     });
   };
 
