@@ -7,6 +7,8 @@ export const ANALYTICS_USERS_QUERY_KEY = [...ANALYTICS_QUERY_KEY, 'users'] as co
 // The page is an admin dashboard: new events show up without a reload
 export const ANALYTICS_REFRESH_INTERVAL_MS = 10_000;
 
+export const MAX_ANALYTICS_RETRIES = 1;
+
 // Search params of #/analytics?key=…&user=… — the open history survives a reload and can be shared
 export const SEARCH_PARAMS = {
   key: 'key',
