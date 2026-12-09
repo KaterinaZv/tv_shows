@@ -4,7 +4,7 @@ import { Router } from 'express';
 import { getCurrentUser } from './tasks/getCurrentUser';
 import { login } from './tasks/login';
 import { logout } from './tasks/logout';
-import { parseEmail } from './utils';
+import { parseEmail } from './utils/parseEmail';
 
 export const authRoutes = Router();
 

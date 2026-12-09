@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { isBadRequestError } from '@/api/utils';
 import { ROUTES } from '@/shared/constants/routes';
 import { useCurrentUser } from '@/shared/hooks/useCurrentUser';
 import { showToast } from '@/tasks/showToast';
 
-import { isValidEmail } from '../utils';
 import { useLogin } from './useLogin';
+import { getLoginErrorText } from './utils/getLoginErrorText';
+import { isValidEmail } from './utils/isValidEmail';
 
 export const usePresenter = () => {
   const { t } = useTranslation();
@@ -50,7 +50,7 @@ export const usePresenter = () => {
     backLabel: t('auth.back'),
     // Disabled until the email looks valid: an obviously wrong one never reaches the server
     isSubmitDisabled: isPending || !isEmailValid,
-    errorText: isHintVisible || isBadRequestError(error) ? t('auth.invalidEmail') : error ? t('auth.error') : null,
+    errorText: getLoginErrorText({ isHintVisible, error }, t),
     handleEmailChange: (value: string) => {
       setEmail(value);
       setIsHintVisible(false);

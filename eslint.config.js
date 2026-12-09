@@ -128,6 +128,18 @@ const localPlugin = {
         },
       }),
     },
+    'utils-folder': {
+      meta: {
+        type: 'problem',
+        schema: [],
+        messages: {
+          file: 'Утилиты лежат в папке utils/ — одна функция на файл: logic/utils/<fn>.ts (ARCHITECTURE.md, правило 17).',
+        },
+      },
+      create: (context) => ({
+        Program: (program) => context.report({ node: program, messageId: 'file' }),
+      }),
+    },
     'utils-single-export': {
       meta: {
         type: 'suggestion',
@@ -388,6 +400,13 @@ export default defineConfig([
     rules: {
       'local/utils-file-name': 'error',
       'local/utils-single-export': 'warn',
+    },
+  },
+  {
+    // Rule 17: the old format — one utils.ts file with several helpers — is replaced by a utils/ folder
+    files: ['client/src/**/utils.ts', 'server/src/**/utils.ts'],
+    rules: {
+      'local/utils-folder': 'error',
     },
   },
   prettier,

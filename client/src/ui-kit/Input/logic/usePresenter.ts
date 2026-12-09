@@ -1,5 +1,6 @@
 import type { ChangeEvent, KeyboardEvent } from 'react';
 
+import { joinClassNames } from '../../utils/joinClassNames';
 import styles from '../Input.module.css';
 import type { Props } from '../types';
 
@@ -18,7 +19,7 @@ export const usePresenter = ({
   placeholder,
   type,
   autoComplete,
-  className: `${styles.input} ${styles[variant]}`,
+  className: joinClassNames(styles.input, styles[variant]),
   handleChange: (event: ChangeEvent<HTMLInputElement>) => onChange(event.target.value),
   handleKeyDown: (event: KeyboardEvent<HTMLInputElement>) => onKeyDown?.(event.key),
 });

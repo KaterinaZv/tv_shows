@@ -11,3 +11,6 @@ export type Page<T> = {
   page: number;
   totalPages: number;
 };
+
+// Query parameters of GET /api/shows after validation; the user comes from the session, not the query
+export type ParsedShowsPageQuery = Omit<ShowsPageParams, 'userEmail'>;

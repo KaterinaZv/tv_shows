@@ -1,28 +1,9 @@
 import { ApiError } from './ApiError';
 import { getAuthToken } from './authToken';
-import { API_BASE_URL, REQUEST_TIMEOUT_MS } from './constants';
+import { REQUEST_TIMEOUT_MS } from './constants';
 import type { HttpMethod, RequestOptions } from './types';
-
-const buildUrl = (path: string, params: RequestOptions['params'] = {}) => {
-  const url = new URL(`${API_BASE_URL}${path}`, window.location.origin);
-
-  Object.entries(params).forEach(([key, value]) => {
-    if (value !== undefined && value !== '') url.searchParams.set(key, String(value));
-  });
-
-  return url;
-};
-
-// A logged-in user is identified by the session token; a guest sends no Authorization header
-const buildHeaders = (hasBody: boolean) => {
-  const headers: Record<string, string> = {};
-  const token = getAuthToken();
-
-  if (token) headers.Authorization = `Bearer ${token}`;
-  if (hasBody) headers['Content-Type'] = 'application/json';
-
-  return headers;
-};
+import { buildHeaders } from './utils/buildHeaders';
+import { buildUrl } from './utils/buildUrl';
 
 const request = async <T>(
   method: HttpMethod,
@@ -33,7 +14,7 @@ const request = async <T>(
   const timeoutSignal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
   const response = await fetch(buildUrl(path, params), {
     method,
-    headers: buildHeaders(body !== undefined),
+    headers: buildHeaders(getAuthToken(), body !== undefined),
     body: body === undefined ? undefined : JSON.stringify(body),
     signal: signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal,
   });

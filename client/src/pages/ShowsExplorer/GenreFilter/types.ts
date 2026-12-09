@@ -4,3 +4,9 @@ export type Props = {
   onGenreToggle: (genre: string) => void;
   onReset: () => void;
 };
+
+export type GenreChip = {
+  value: string;
+  label: string;
+  isActive: boolean;
+};

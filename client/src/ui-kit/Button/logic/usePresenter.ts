@@ -1,3 +1,4 @@
+import { joinClassNames } from '../../utils/joinClassNames';
 import styles from '../Button.module.css';
 import type { Props } from '../types';
 
@@ -16,6 +17,6 @@ export const usePresenter = ({
   ariaCurrent,
   isPressed,
   isDisabled,
-  className: [styles.button, styles[variant], className].filter(Boolean).join(' '),
+  className: joinClassNames(styles.button, styles[variant], className),
   handleClick: onClick,
 });
