@@ -1,0 +1,17 @@
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sessions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

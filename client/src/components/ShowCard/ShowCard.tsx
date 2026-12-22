@@ -23,6 +23,7 @@ export const ShowCard = (props: Props) => {
     tvmazeUrl,
     linkLabel,
     handleLinkClick,
+    action,
     isFavorite,
     favoriteIcon,
     favoriteLabel,
@@ -76,9 +77,12 @@ export const ShowCard = (props: Props) => {
           <Text variant="muted" className={styles.summary}>
             {summary}
           </Text>
-          <Link className={styles.link} href={tvmazeUrl} isExternal onClick={handleLinkClick}>
-            {linkLabel}
-          </Link>
+          <div className={styles.footer}>
+            <Link href={tvmazeUrl} isExternal onClick={handleLinkClick}>
+              {linkLabel}
+            </Link>
+            {action}
+          </div>
         </div>
       </article>
     </div>

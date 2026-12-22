@@ -30,6 +30,10 @@ export type AnalyticsEventParams = {
   // A guest tapped the star and was sent to the login page
   favorite_guest_clicked: ShowRef & { source: ShowSource };
   favorites_opened: { count: number };
+  // The booking funnel: the button on a card → page_viewed of every step → a purchase
+  ticket_buy_clicked: ShowRef & { source: ShowSource };
+  ticket_purchased: ShowRef & { cinemaName: string };
+  ticket_purchase_failed: ShowRef & { status: number | null };
   login_succeeded: Record<string, never>;
   login_failed: { reason: LoginFailureReason };
   logged_out: Record<string, never>;

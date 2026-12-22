@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
 import { ROUTES } from '@/routes/paths';
 import { useCurrentUser } from '@/shared/hooks/useCurrentUser';
@@ -10,11 +10,13 @@ import { trackEvent } from '@/tasks/trackEvent';
 import { useLogin } from './useLogin';
 import { getLoginErrorText } from './utils/getLoginErrorText';
 import { getLoginFailureReason } from './utils/getLoginFailureReason';
+import { getReturnPath } from './utils/getReturnPath';
 import { isValidEmail } from './utils/isValidEmail';
 
 export const usePresenter = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const returnPath = getReturnPath(useLocation().state);
   const [email, setEmail] = useState('');
   // The hint appears only after an attempt to submit, not while the user is still typing
   const [isHintVisible, setIsHintVisible] = useState(false);
@@ -25,8 +27,8 @@ export const usePresenter = () => {
 
   // A logged-in user has nothing to do here
   useEffect(() => {
-    if (isAuthenticated) void navigate(ROUTES.home, { replace: true });
-  }, [isAuthenticated, navigate]);
+    if (isAuthenticated) void navigate(returnPath, { replace: true });
+  }, [isAuthenticated, navigate, returnPath]);
 
   const handleSubmit = () => {
     if (isPending) return;

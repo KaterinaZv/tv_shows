@@ -105,7 +105,12 @@
   -webkit-box-orient: vertical;
 }
 
-.link {
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
   margin-top: auto;
   padding-top: 6px;
 }
@@ -196,7 +201,7 @@
   -webkit-line-clamp: 4;
 }
 
-.posterDesign .link {
+.posterDesign .footer {
   margin-top: 0;
   padding-top: 0;
 }

@@ -46,11 +46,13 @@ src/
   main.tsx        ← точка входа: провайдеры (React Query, i18n, HashRouter) и рендер <App />. Не компонент, правила View на него не распространяются
   App/            ← корневой компонент: шапка приложения + страница по маршруту (`useRoutes`)
   routes/         ← маршруты: `paths.ts` — адреса страниц (`ROUTES`), `routes.tsx` — таблица «адрес → страница» (правило 18)
-  pages/          ← страницы (ShowsExplorer, Login, Analytics). Каждая страница — компонент по правилам View + Presenter, внутри — дерево её компонентов
+  pages/          ← страницы (ShowsExplorer, Login, Analytics, Tickets). Каждая страница — компонент по правилам View + Presenter, внутри — дерево её компонентов
+  flows/          ← сценарии из нескольких экранов (правило 18): booking — покупка билета
+  features/       ← функционал, который проходит сквозь страницы (правило 18): tickets — кнопка «Купить билет» и ссылка на билеты
   components/     ← общие компоненты приложения (используются в 2+ местах или нужны на всех страницах)
   tasks/          ← общие таски (нужны в 2+ местах) и таски уровня приложения (showToast, dismissToast, fetchCurrentUser, trackEvent, flushEvents, startAnalytics)
   stores/         ← сущности (Entity): createStore + сторы — «база данных», только get / set (toastsStore, analyticsQueueStore — неотправленные события аналитики)
-  lib/            ← обвязки над сторонними API и модулями: core + adapters, публичный API через index.ts (правило 16): featureFlags (подписка на SSE + адаптер showCardDesign), storage (безопасная работа с localStorage), analytics (id браузера и сессии, очередь событий, отправка по таймеру и при скрытии страницы)
+  lib/            ← обвязки над сторонними API и модулями: core + adapters, публичный API через index.ts (правило 16): featureFlags (подписка на SSE + адаптеры showCardDesign и buyTicket), storage (безопасная работа с localStorage), analytics (id браузера и сессии, очередь событий, отправка по таймеру и при скрытии страницы)
   ui-kit/         ← базовые компоненты: Button, Input, SearchInput, Heading, Text, Badge, Link, Image, Chip, Spinner, Drawer, Toast
   shared/
     hooks/        ← универсальные хуки, не привязанные к предметной области
@@ -474,6 +476,10 @@ server/src/
     favorites/
       routes.ts         ← GET / POST / DELETE /api/favorites (только для вошедших)
       tasks/            ← getFavorites, addToFavorites, removeFromFavorites
+    tickets/
+      routes.ts         ← GET / POST /api/tickets, GET /api/tickets/cinemas (только для вошедших)
+      constants.ts      ← кинозалы, сеансы и занятые места: mock-данные
+      tasks/            ← getCinemas, buyTicket, getTickets
     featureFlags/
       constants.ts      ← описания всех флагов (тип, варианты, значение по умолчанию)
       featureFlags.ts   ← экземпляр lib/featureFlags: наши описания + featureFlagsStore
@@ -481,8 +487,8 @@ server/src/
     analytics/
       routes.ts         ← POST /api/analytics/events (все), GET /users и истории действий (только с ключом администратора)
       tasks/            ← recordEvents, getAnalyticsUsers, getUserTimeline, getAnonymousTimeline
-  tasks/                ← общие таски (используются в 2+ модулях или в middleware): fetchTvmaze (кеш), mapTvmazeShow, markFavorites, getSessionEmail
-  stores/               ← сторы в памяти, только get / set (правило 9): tvmazeCacheStore, sessionsStore, favoritesStore, featureFlagsStore, analyticsEventsStore
+  tasks/                ← общие таски (используются в 2+ модулях или в middleware): fetchTvmaze (кеш), fetchShow, mapTvmazeShow, markFavorites, getSessionEmail
+  stores/               ← сторы в памяти, только get / set (правило 9): tvmazeCacheStore, sessionsStore, favoritesStore, ticketsStore, featureFlagsStore, analyticsEventsStore
   dal/                  ← createHttpClient (обвязка над fetch) + tvmaze (клиент с базовым URL TVmaze) (правило 12)
   lib/                  ← обвязки над сторонними модулями: featureFlags (core + адаптер express), ttlCache (кеш с TTL поверх любого стора) (правило 16)
   middleware/           ← общие middleware: cors, authenticate, requireAuth, requireAdminKey, errorHandler (доменные ошибки → HTTP)
@@ -697,10 +703,20 @@ src/features/
     types.ts, constants.ts
 src/flows/
   booking/
-    SearchStep/           ← экран сценария
-    PaymentStep/
-    logic/                ← состояние сценария и порядок шагов
+    BookingLayout/        ← рамка сценария: прогресс, «Назад», проверка, что предыдущие шаги пройдены
+    CinemaStep/           ← экран сценария
+    SummaryStep/
+    logic/                ← состояние сценария: общие для экранов хуки, таски, утилиты
+    types.ts, constants.ts ← порядок шагов
 ```
+
+### Состояние flow
+
+- **У каждого экрана свой адрес** (`/booking/139/seat`): работают кнопка браузера «Назад», обновление страницы и ссылка на шаг. Экраны — вложенные маршруты, общую рамку показывает `BookingLayout`.
+- **Выбор пользователя хранится в URL** (`?cinema=kosmos&seat=5-5`), а не в сторе: не храним то, что можно не хранить (правило 9). Если экран покажет данные, которым не место в адресе (личные, платёжные), для них заводится стор.
+- **Данным из URL не доверяем:** id ищутся в ответе сервера, неизвестные отбрасываются, а рамка возвращает на первый незаполненный шаг. Покупку всё равно проверяет сервер (правило 11).
+- **Экраны не импортируют друг друга** и не знают о соседях больше, чем имя следующего шага. Общее лежит в `logic/` сценария.
+- **Фича не импортирует flow.** Кнопка «Купить билет» знает только адрес сценария (`ROUTES.booking`).
 
 ### modules — доменные области
 
@@ -739,7 +755,7 @@ import { favoritesStore } from '@/stores/favoritesStore';
 
 Код приводится к правилу отдельными изменениями, пункт удаляется вместе с ними:
 
-- избранное: `components/AppHeader/Favorites` и звёздочка из `components/ShowCard` → `features/favorites`, `components/AppHeader` → `App/AppHeader`.
+- избранное: `App/AppHeader/Favorites` и звёздочка из `components/ShowCard` → `features/favorites`.
 
 ---
 

@@ -1,6 +1,6 @@
-import { AppHeader } from '@/components/AppHeader/AppHeader';
 import { Toasts } from '@/components/Toasts/Toasts';
 
+import { AppHeader } from './AppHeader/AppHeader';
 import { usePresenter } from './logic/usePresenter';
 
 export const App = () => {

@@ -17,7 +17,7 @@ import { getDisplayedFavorite } from './utils/getDisplayedFavorite';
 import { getFavoriteLabel } from './utils/getFavoriteLabel';
 import { getPosterPlaceholder } from './utils/getPosterPlaceholder';
 
-export const usePresenter = ({ show, source }: Props) => {
+export const usePresenter = ({ show, source, action }: Props) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { isAuthenticated } = useCurrentUser();
@@ -41,6 +41,7 @@ export const usePresenter = ({ show, source }: Props) => {
     genres: show.genres,
     summary: show.summary || t('show.noSummary'),
     tvmazeUrl: show.url,
+    action,
     linkLabel: t('show.openOnTvmaze'),
     handleLinkClick: () => trackEvent({ name: 'show_link_opened', params: eventParams }),
     isFavorite,
