@@ -6,7 +6,9 @@
   "header": {
     "badge": "Powered by TVmaze",
     "title": "TV Shows Explorer",
-    "subtitle": "Найдите сериал по названию, отфильтруйте по жанру и откройте карточку."
+    "subtitle": "Найдите сериал по названию, отфильтруйте по жанру и откройте карточку.",
+    "analytics": "Аналитика",
+    "backToSearch": "К поиску"
   },
   "language": {
     "groupLabel": "Язык интерфейса"
