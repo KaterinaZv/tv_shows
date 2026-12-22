@@ -1,7 +1,7 @@
 import type { ApiErrorResponse } from '@tv-shows/shared/shows';
 import type { ErrorRequestHandler } from 'express';
 
-import { HttpRequestError, NotFoundError } from '../shared/errors';
+import { HttpRequestError, NotFoundError } from '@/shared/errors';
 
 // Translates errors from tasks into HTTP responses; unexpected errors become 500 without leaking internals
 export const errorHandler: ErrorRequestHandler = (error: unknown, _request, response, _next) => {

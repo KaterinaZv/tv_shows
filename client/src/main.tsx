@@ -1,13 +1,13 @@
-import './styles/global.css';
-import './i18n/i18n';
+import '@/styles/global.css';
+import '@/i18n/i18n';
 
 import { QueryClientProvider } from '@tanstack/react-query';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter } from 'react-router';
 
-import { queryClient } from './api/queryClient';
-import { App } from './App/App';
+import { queryClient } from '@/api/queryClient';
+import { App } from '@/App/App';
 
 const rootElement = document.getElementById('root');
 

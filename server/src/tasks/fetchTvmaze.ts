@@ -1,7 +1,8 @@
-import { tvmaze } from '../dal/tvmaze';
-import { createTtlCache } from '../lib/ttlCache';
-import { TVMAZE_CACHE_TTL_MS } from '../shared/constants';
-import { tvmazeCacheStore } from '../stores/tvmazeCacheStore';
+import { tvmaze } from '@/dal/tvmaze';
+import { createTtlCache } from '@/lib/ttlCache';
+import { TVMAZE_CACHE_TTL_MS } from '@/shared/constants';
+import { tvmazeCacheStore } from '@/stores/tvmazeCacheStore';
+
 import { toCacheKey } from './utils/toCacheKey';
 
 const tvmazeCache = createTtlCache<unknown>({ storage: tvmazeCacheStore, ttlMs: TVMAZE_CACHE_TTL_MS });

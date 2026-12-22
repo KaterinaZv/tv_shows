@@ -1,10 +1,10 @@
 import type { FavoriteChangeResponse } from '@tv-shows/shared/favorites';
 
-import { HttpRequestError, NotFoundError } from '../../../shared/errors';
-import type { TvmazeShow } from '../../../shared/types/tvmaze';
-import { favoritesStore } from '../../../stores/favoritesStore';
-import { fetchTvmaze } from '../../../tasks/fetchTvmaze';
-import { mapTvmazeShow } from '../../../tasks/mapTvmazeShow';
+import { HttpRequestError, NotFoundError } from '@/shared/errors';
+import type { TvmazeShow } from '@/shared/types/tvmaze';
+import { favoritesStore } from '@/stores/favoritesStore';
+import { fetchTvmaze } from '@/tasks/fetchTvmaze';
+import { mapTvmazeShow } from '@/tasks/mapTvmazeShow';
 
 const fetchShow = async (showId: number) => {
   try {

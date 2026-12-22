@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 
-import { ROUTES } from '@/shared/constants/routes';
+import { ROUTES } from '@/routes/paths';
 
 // Opens the analytics page; on that page the same button leads back to the search
 export const usePresenter = () => {

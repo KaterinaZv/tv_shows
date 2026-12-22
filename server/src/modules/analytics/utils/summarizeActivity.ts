@@ -1,6 +1,6 @@
 import type { AnalyticsActivity } from '@tv-shows/shared/analytics';
 
-import type { StoredAnalyticsEvent } from '../../../stores/types';
+import type { StoredAnalyticsEvent } from '@/stores/types';
 
 // Counters for the list of users; events is never empty — a group exists because it has events
 export const summarizeActivity = (events: StoredAnalyticsEvent[]): AnalyticsActivity => {

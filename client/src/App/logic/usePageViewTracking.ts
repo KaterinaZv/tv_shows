@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 
-import { ROUTES } from '@/shared/constants/routes';
+import { ROUTES } from '@/routes/paths';
 import { trackEvent } from '@/tasks/trackEvent';
 
 // Every page the user opens. The analytics page itself is not tracked: it is an admin tool, not the product

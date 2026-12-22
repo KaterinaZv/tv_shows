@@ -44,7 +44,8 @@ package.json      ← npm workspaces, общие ESLint / Prettier / git-хук�
 ```
 src/
   main.tsx        ← точка входа: провайдеры (React Query, i18n, HashRouter) и рендер <App />. Не компонент, правила View на него не распространяются
-  App/            ← корневой компонент: шапка приложения + страница по маршруту (`useRoutes`, таблица маршрутов в `constants.tsx`)
+  App/            ← корневой компонент: шапка приложения + страница по маршруту (`useRoutes`)
+  routes/         ← маршруты: `paths.ts` — адреса страниц (`ROUTES`), `routes.tsx` — таблица «адрес → страница» (правило 18)
   pages/          ← страницы (ShowsExplorer, Login, Analytics). Каждая страница — компонент по правилам View + Presenter, внутри — дерево её компонентов
   components/     ← общие компоненты приложения (используются в 2+ местах или нужны на всех страницах)
   tasks/          ← общие таски (нужны в 2+ местах) и таски уровня приложения (showToast, dismissToast, fetchCurrentUser, trackEvent, flushEvents, startAnalytics)
@@ -398,7 +399,7 @@ const handleLogout = async () => {
 ```
 
 - Роутер — `HashRouter` из `react-router`: адреса вида `#/login`, потому что GitHub Pages отдаёт только `index.html` и не умеет отвечать на `/login`. Провайдер подключается в `main.tsx`.
-- Таблица маршрутов — `App/constants.tsx`, пути страниц — `src/shared/constants/routes.ts` (`ROUTES.login`), чтобы presenter не писал адреса строками.
+- Таблица маршрутов — `src/routes/routes.tsx`, адреса страниц — `src/routes/paths.ts` (`ROUTES.login`), чтобы presenter не писал адреса строками.
 - View не импортирует роутер: `useRoutes`, `useNavigate`, `useLocation` вызываются только в presenter (правило 1).
 
 ---
@@ -738,8 +739,6 @@ import { favoritesStore } from '@/stores/favoritesStore';
 
 Код приводится к правилу отдельными изменениями, пункт удаляется вместе с ними:
 
-- маршруты: `App/constants.tsx` и `shared/constants/routes.ts` → `routes/`;
-- сервер: относительные импорты общих сущностей → `@/`, проверка путей в ESLint;
 - избранное: `components/AppHeader/Favorites` и звёздочка из `components/ShowCard` → `features/favorites`, `components/AppHeader` → `App/AppHeader`.
 
 ---
@@ -759,6 +758,7 @@ import { favoritesStore } from '@/stores/favoritesStore';
 - в тасках бэкенда: импорт `express`, `cors`, роутов и middleware (правило 13);
 - `lib`: импорт модуля только через публичный API (`@/lib/<module>`), в presenter `lib` не импортируется; модуль `lib` не импортирует приложение и контракт API; в `core/` нет React, React Query, i18n, роутера, Express, хуков и JSX (правило 16);
 - `utils/`: имя файла совпадает с экспортируемой функцией (ошибка), больше одного экспорта в файле — предупреждение (правило 17);
+- относительный импорт, который выходит за пределы своей папки: вместо него `@/...`, исправляется автоматически через `npm run lint:fix` (правило 18);
 - `any` — явный, через приведение и пришедший из библиотек (`no-explicit-any`, `no-unsafe-*`);
 - порядок импортов, исправляется автоматически через `npm run lint:fix`;
 - Stylelint: mobile first — `max-width` в медиазапросах запрещён;

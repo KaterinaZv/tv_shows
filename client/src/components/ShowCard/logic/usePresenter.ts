@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { ROUTES } from '@/shared/constants/routes';
+import { ROUTES } from '@/routes/paths';
 import { useCurrentUser } from '@/shared/hooks/useCurrentUser';
 import { useShowCardDesign } from '@/shared/hooks/useShowCardDesign';
 import { joinClassNames } from '@/shared/utils/joinClassNames';

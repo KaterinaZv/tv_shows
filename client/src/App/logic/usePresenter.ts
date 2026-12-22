@@ -1,6 +1,7 @@
 import { useRoutes } from 'react-router';
 
-import { APP_ROUTES } from '../constants';
+import { APP_ROUTES } from '@/routes/routes';
+
 import { useAnalytics } from './useAnalytics';
 import { useFeatureFlagExposure } from './useFeatureFlagExposure';
 import { useFeatureFlagsLiveUpdates } from './useFeatureFlagsLiveUpdates';

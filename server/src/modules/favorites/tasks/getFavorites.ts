@@ -1,6 +1,6 @@
 import type { FavoritesResponse } from '@tv-shows/shared/favorites';
 
-import { favoritesStore } from '../../../stores/favoritesStore';
+import { favoritesStore } from '@/stores/favoritesStore';
 
 // Use case: the user opens the list of favorites — newest first
 export const getFavorites = (email: string): FavoritesResponse => {

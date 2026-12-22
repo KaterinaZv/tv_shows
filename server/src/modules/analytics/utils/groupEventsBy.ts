@@ -1,4 +1,4 @@
-import type { StoredAnalyticsEvent } from '../../../stores/types';
+import type { StoredAnalyticsEvent } from '@/stores/types';
 
 export const groupEventsBy = (events: StoredAnalyticsEvent[], getKey: (event: StoredAnalyticsEvent) => string) => {
   const groups = new Map<string, StoredAnalyticsEvent[]>();

@@ -1,6 +1,7 @@
 import type { AnalyticsTimelineResponse } from '@tv-shows/shared/analytics';
 
-import { analyticsEventsStore } from '../../../stores/analyticsEventsStore';
+import { analyticsEventsStore } from '@/stores/analyticsEventsStore';
+
 import { sortChronologically } from '../utils/sortChronologically';
 
 // Use case: actions done without logging in — of one browser, or of all of them when anonymousId is null

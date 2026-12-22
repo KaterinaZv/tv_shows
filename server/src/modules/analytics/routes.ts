@@ -1,7 +1,8 @@
 import type { ApiErrorResponse } from '@tv-shows/shared/shows';
 import { Router } from 'express';
 
-import { requireAdminKey } from '../../middleware/requireAdminKey';
+import { requireAdminKey } from '@/middleware/requireAdminKey';
+
 import { getAnalyticsUsers } from './tasks/getAnalyticsUsers';
 import { getAnonymousTimeline } from './tasks/getAnonymousTimeline';
 import { getUserTimeline } from './tasks/getUserTimeline';
