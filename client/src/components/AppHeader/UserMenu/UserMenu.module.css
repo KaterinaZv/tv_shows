@@ -5,7 +5,7 @@
   min-width: 0;
 }
 
-/* Mobile first: a long email is cut so the header stays on one line */
+/* Mobile first: a long email is cut so the menu stays on one line */
 .email {
   overflow: hidden;
   max-width: 120px;

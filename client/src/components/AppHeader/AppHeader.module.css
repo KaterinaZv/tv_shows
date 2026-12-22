@@ -1,5 +1,7 @@
 .header {
   display: flex;
+  /* Mobile first: a logged-in user has too many controls for one narrow line */
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;

@@ -6,7 +6,9 @@
   "header": {
     "badge": "Powered by TVmaze",
     "title": "TV Shows Explorer",
-    "subtitle": "Find a show by title, filter by genre and open its card."
+    "subtitle": "Find a show by title, filter by genre and open its card.",
+    "analytics": "Analytics",
+    "backToSearch": "Back to search"
   },
   "language": {
     "groupLabel": "Interface language"
