@@ -1,6 +1,7 @@
 import type { AnalyticsEventPayload } from '@tv-shows/shared/analytics';
 
-import { analyticsEventsStore } from '../../../stores/analyticsEventsStore';
+import { analyticsEventsStore } from '@/stores/analyticsEventsStore';
+
 import { MAX_STORED_EVENTS } from '../constants';
 
 // Use case: the client reports what the user did. Who it was is decided by the server (session token), not the body.

@@ -1,6 +1,7 @@
 import type { AnalyticsTimelineResponse } from '@tv-shows/shared/analytics';
 
-import { analyticsEventsStore } from '../../../stores/analyticsEventsStore';
+import { analyticsEventsStore } from '@/stores/analyticsEventsStore';
+
 import { sortChronologically } from '../utils/sortChronologically';
 
 // Use case: everything one user did. Includes anonymous actions of the browsers they logged in from —

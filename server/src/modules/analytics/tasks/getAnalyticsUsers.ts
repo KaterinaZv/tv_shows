@@ -1,6 +1,7 @@
 import type { AnalyticsUsersResponse } from '@tv-shows/shared/analytics';
 
-import { analyticsEventsStore } from '../../../stores/analyticsEventsStore';
+import { analyticsEventsStore } from '@/stores/analyticsEventsStore';
+
 import { groupEventsBy } from '../utils/groupEventsBy';
 import { summarizeActivity } from '../utils/summarizeActivity';
 

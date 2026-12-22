@@ -1,8 +1,8 @@
 import { ADMIN_KEY_HEADER } from '@tv-shows/shared/analytics';
 import corsMiddleware from 'cors';
 
-import { AUTHORIZATION_HEADER } from '../shared/constants';
-import { env } from '../shared/env';
+import { AUTHORIZATION_HEADER } from '@/shared/constants';
+import { env } from '@/shared/env';
 
 export const cors = corsMiddleware({
   origin: env.clientOrigins,

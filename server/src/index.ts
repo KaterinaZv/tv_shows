@@ -1,16 +1,16 @@
 import express from 'express';
 
-import { authenticate } from './middleware/authenticate';
-import { cors } from './middleware/cors';
-import { errorHandler } from './middleware/errorHandler';
-import { requireAuth } from './middleware/requireAuth';
-import { analyticsRoutes } from './modules/analytics/routes';
-import { authRoutes } from './modules/auth/routes';
-import { favoritesRoutes } from './modules/favorites/routes';
-import { featureFlagsRoutes } from './modules/featureFlags/routes';
-import { healthRoutes } from './modules/health/routes';
-import { showsRoutes } from './modules/shows/routes';
-import { env } from './shared/env';
+import { authenticate } from '@/middleware/authenticate';
+import { cors } from '@/middleware/cors';
+import { errorHandler } from '@/middleware/errorHandler';
+import { requireAuth } from '@/middleware/requireAuth';
+import { analyticsRoutes } from '@/modules/analytics/routes';
+import { authRoutes } from '@/modules/auth/routes';
+import { favoritesRoutes } from '@/modules/favorites/routes';
+import { featureFlagsRoutes } from '@/modules/featureFlags/routes';
+import { healthRoutes } from '@/modules/health/routes';
+import { showsRoutes } from '@/modules/shows/routes';
+import { env } from '@/shared/env';
 
 const app = express();
 

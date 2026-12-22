@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { ROUTES } from '@/shared/constants/routes';
+import { ROUTES } from '@/routes/paths';
 import { useCurrentUser } from '@/shared/hooks/useCurrentUser';
 import { showToast } from '@/tasks/showToast';
 import { trackEvent } from '@/tasks/trackEvent';

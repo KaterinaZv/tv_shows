@@ -1,6 +1,7 @@
 import type { ShowsPageResponse } from '@tv-shows/shared/shows';
 
-import { markFavorites } from '../../../tasks/markFavorites';
+import { markFavorites } from '@/tasks/markFavorites';
+
 import { PAGE_SIZE } from '../constants';
 import type { ShowsPageParams } from '../types';
 import { collectGenres } from './collectGenres';

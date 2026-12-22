@@ -1,4 +1,5 @@
-import { HttpRequestError } from '../shared/errors';
+import { HttpRequestError } from '@/shared/errors';
+
 import type { HttpClientOptions, RequestOptions } from './types';
 
 // DAL: a thin wrapper over fetch. It knows nothing about endpoints — tasks pass the path and params

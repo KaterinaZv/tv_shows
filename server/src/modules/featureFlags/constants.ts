@@ -1,4 +1,4 @@
-import type { FlagDefinitions } from '../../lib/featureFlags';
+import type { FlagDefinitions } from '@/lib/featureFlags';
 
 // All feature flags of the app: a new flag is one more entry here
 export const FEATURE_FLAG_DEFINITIONS: FlagDefinitions = {

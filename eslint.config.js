@@ -107,9 +107,62 @@ const getExportedNames = (program) =>
 
 const getFileName = (filename) => path.basename(filename).replace(/\.tsx?$/, '');
 
-// Rule 17: project-specific checks that standard ESLint rules cannot express
+// Rule 18: folders of src/ whose direct children (a page, a feature, a module, …) are self-contained and move as a whole
+const SELF_CONTAINED_FOLDERS = ['pages', 'flows', 'features', 'components', 'modules', 'lib'];
+const SRC_FOLDERS = ['client/src', 'server/src'].map((folder) => path.join(import.meta.dirname, folder));
+
+// pages/Login/logic/useLogin.ts → pages/Login, stores/toastsStore.ts → stores, main.tsx → '' (belongs to no folder)
+const getOwnerFolder = (relativePath) => {
+  const [folder, child, ...rest] = relativePath.split(path.sep);
+
+  if (child === undefined) return '';
+
+  return SELF_CONTAINED_FOLDERS.includes(folder) && rest.length > 0 ? `${folder}/${child}` : folder;
+};
+
+// Rules 17 and 18: project-specific checks that standard ESLint rules cannot express
 const localPlugin = {
   rules: {
+    'absolute-imports': {
+      meta: {
+        type: 'problem',
+        fixable: 'code',
+        schema: [],
+        messages: {
+          relative:
+            'К переиспользуемой сущности обращаемся по абсолютному пути: {{expected}}. Относительные пути — только внутри одной папки (ARCHITECTURE.md, правило 18).',
+        },
+      },
+      create: (context) => {
+        const srcFolder = SRC_FOLDERS.find((folder) => context.filename.startsWith(folder + path.sep));
+
+        const checkSource = ({ source }) => {
+          if (!srcFolder || typeof source?.value !== 'string' || !source.value.startsWith('.')) return;
+
+          const target = path.relative(srcFolder, path.resolve(path.dirname(context.filename), source.value));
+          const owner = getOwnerFolder(path.relative(srcFolder, context.filename));
+
+          // The target leaves src/ or stays in the same folder
+          if (target.startsWith('..') || getOwnerFolder(target) === owner) return;
+
+          const expected = `@/${target.split(path.sep).join('/')}`;
+
+          context.report({
+            node: source,
+            messageId: 'relative',
+            data: { expected },
+            fix: (fixer) => fixer.replaceText(source, `'${expected}'`),
+          });
+        };
+
+        return {
+          ImportDeclaration: checkSource,
+          ImportExpression: checkSource,
+          ExportNamedDeclaration: checkSource,
+          ExportAllDeclaration: checkSource,
+        };
+      },
+    },
     'utils-file-name': {
       meta: {
         type: 'problem',
@@ -204,6 +257,7 @@ export default defineConfig([
     files: ['client/src/**/*.{ts,tsx}', 'server/src/**/*.ts'],
     rules: {
       '@typescript-eslint/no-restricted-imports': restrictImports(LIB_PUBLIC_API),
+      'local/absolute-imports': 'error',
     },
   },
   {
@@ -288,6 +342,7 @@ export default defineConfig([
             '@/ui-kit/*',
             '@/components/*',
             '@/pages/*',
+            '@/routes/*',
             '*.module.css',
           ],
           message: 'Таски не зависят от React, React Query, i18n, роутера и UI (ARCHITECTURE.md, правило 8).',
