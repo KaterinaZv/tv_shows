@@ -70,6 +70,48 @@
     "error": "Failed to update favorites. Try again.",
     "loginToAdd": "Log in to add “{{title}}” to favorites"
   },
+  "tickets": {
+    "buy": "Buy ticket",
+    "buyAria": "Buy a ticket for “{{title}}”",
+    "title": "My tickets",
+    "subtitle": "Your upcoming visits to the cinema.",
+    "empty": "No tickets yet. Find a show and press “Buy ticket”.",
+    "loadError": "Failed to load tickets. Try again later.",
+    "seat": "Row {{row}}, seat {{number}}",
+    "bought": "Ticket for “{{title}}” bought"
+  },
+  "booking": {
+    "title": "Ticket booking",
+    "stepsLabel": "Booking steps",
+    "steps": {
+      "cinema": "Cinema",
+      "session": "Session",
+      "seat": "Seat",
+      "summary": "Summary"
+    },
+    "back": "← Back",
+    "next": "Next",
+    "loadError": "Failed to load booking data. Try again later.",
+    "cinema": {
+      "title": "Choose a cinema"
+    },
+    "session": {
+      "title": "Choose a session"
+    },
+    "seat": {
+      "title": "Choose a seat",
+      "screen": "Screen",
+      "hint": "Tap a free seat.",
+      "taken": "Row {{row}}, seat {{number}} — taken"
+    },
+    "summary": {
+      "title": "Check your order",
+      "show": "Show",
+      "confirm": "Confirm purchase",
+      "confirming": "Processing…",
+      "error": "Failed to buy the ticket. Try again."
+    }
+  },
   "toast": {
     "close": "Close notification"
   },
@@ -77,7 +119,7 @@
     "login": "Log in",
     "logout": "Log out",
     "title": "Log in",
-    "subtitle": "No password needed: enter your email to see your favorites.",
+    "subtitle": "No password needed: enter your email and we will show your favorites and tickets.",
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
     "submit": "Log in",
@@ -128,7 +170,12 @@
     },
     "pages": {
       "home": "Search",
-      "login": "Login"
+      "login": "Login",
+      "tickets": "My tickets",
+      "bookingCinema": "Ticket: cinema",
+      "bookingSession": "Ticket: session",
+      "bookingSeat": "Ticket: seat",
+      "bookingSummary": "Ticket: summary"
     },
     "sources": {
       "search": "in search results",
@@ -174,7 +221,10 @@
       "languageChanged": "Language {{from}} → {{to}}",
       "featureFlagExposed": "Feature flag {{name}}: {{value}}",
       "offline": "Connection lost",
-      "online": "Connection restored"
+      "online": "Connection restored",
+      "ticketBuyClicked": "Buy ticket clicked: “{{show}}”",
+      "ticketPurchased": "Ticket bought: “{{show}}”",
+      "ticketPurchaseFailed": "Failed to buy a ticket: “{{show}}”"
     }
   }
 }

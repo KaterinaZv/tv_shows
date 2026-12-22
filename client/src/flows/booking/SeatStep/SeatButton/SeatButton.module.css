@@ -1,0 +1,22 @@
+/* Mobile first: eight seats and the row number fit into a 320px screen */
+.seat {
+  min-width: 0;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+
+.selected {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .seat {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+}

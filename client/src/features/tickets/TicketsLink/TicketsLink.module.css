@@ -1,0 +1,10 @@
+/* Mobile first: only the icon fits next to the other header buttons */
+.label {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .label {
+    display: inline;
+  }
+}

@@ -2,6 +2,7 @@ import type { AnalyticsEvent } from '@tv-shows/shared/analytics';
 import type { TFunction } from 'i18next';
 
 import type { EventDescription } from '../../types';
+import { getPageName } from './getPageName';
 
 const describe = (title: string, details: string | null = null): EventDescription => ({ title, details });
 
@@ -17,12 +18,8 @@ export const describeEvent = (event: AnalyticsEvent, t: TFunction): EventDescrip
         referrer ? `${details} · ${t('analytics.details.referrer', { referrer })}` : details,
       );
     }
-    case 'page_viewed': {
-      const { path } = event.params;
-      const pages: Record<string, string> = { '/': t('analytics.pages.home'), '/login': t('analytics.pages.login') };
-
-      return describe(t('analytics.events.pageViewed', { page: pages[path] ?? path }));
-    }
+    case 'page_viewed':
+      return describe(t('analytics.events.pageViewed', { page: getPageName(event.params.path, t) }));
     case 'search_performed': {
       const { query, resultsCount } = event.params;
 
@@ -81,6 +78,24 @@ export const describeEvent = (event: AnalyticsEvent, t: TFunction): EventDescrip
     }
     case 'favorites_opened':
       return describe(t('analytics.events.favoritesOpened', { count: event.params.count }));
+    case 'ticket_buy_clicked': {
+      const { showName, source } = event.params;
+
+      return describe(t('analytics.events.ticketBuyClicked', { show: showName }), t(`analytics.sources.${source}`));
+    }
+    case 'ticket_purchased': {
+      const { showName, cinemaName } = event.params;
+
+      return describe(t('analytics.events.ticketPurchased', { show: showName }), cinemaName);
+    }
+    case 'ticket_purchase_failed': {
+      const { showName, status } = event.params;
+
+      return describe(
+        t('analytics.events.ticketPurchaseFailed', { show: showName }),
+        status ? t('analytics.details.httpStatus', { status }) : t('analytics.details.noResponse'),
+      );
+    }
     case 'login_succeeded':
       return describe(t('analytics.events.loginSucceeded'));
     case 'login_failed':

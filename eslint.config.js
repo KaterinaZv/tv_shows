@@ -341,6 +341,8 @@ export default defineConfig([
             'react-router*',
             '@/ui-kit/*',
             '@/components/*',
+            '@/features/*',
+            '@/flows/*',
             '@/pages/*',
             '@/routes/*',
             '*.module.css',

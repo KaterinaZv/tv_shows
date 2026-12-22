@@ -1,0 +1,60 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px 64px;
+}
+
+.back {
+  margin-left: -16px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font-size: 28px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  padding-top: 8px;
+  border-top: 3px solid var(--color-border-strong);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.stepDone {
+  border-color: var(--color-accent);
+}
+
+.stepCurrent {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .page {
+    gap: 28px;
+    padding: 24px 24px 80px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+}
